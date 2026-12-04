@@ -1,0 +1,72 @@
+.badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: var(--white);
+  font: inherit;
+  text-align: center;
+}
+
+.badge--sm { --badge-size: 84px; }
+.badge--md { --badge-size: 112px; }
+.badge--lg { --badge-size: clamp(140px, 20vw, 190px); }
+
+.badge-art {
+  display: block;
+  width: var(--badge-size);
+  height: var(--badge-size);
+  transition: transform 0.15s ease;
+}
+
+.badge-ring { fill: var(--gold); }
+.badge-face { fill: #fff; }
+
+.badge-text {
+  fill: var(--badge-ink);
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+.badge-icon {
+  fill: none;
+  stroke: var(--badge-ink);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.badge-icon-fill { fill: var(--badge-ink); }
+
+.badge-label {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.badge--lg .badge-label { font-size: 1.35rem; }
+
+.badge-sub {
+  color: var(--gold);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+button.badge { cursor: pointer; }
+button.badge:hover:not(:disabled) .badge-art { transform: scale(1.06); }
+button.badge:disabled { cursor: not-allowed; }
+
+.badge--locked .badge-art { opacity: 0.45; }
+.badge--locked .badge-label { color: var(--muted); }
+.badge--locked .badge-sub { color: var(--muted); font-weight: 400; }
+
+@media (max-width: 520px) {
+  .badge--md { --badge-size: 92px; }
+}

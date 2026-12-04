@@ -1,0 +1,157 @@
+:root {
+  --navy: #05023a;
+  --navy-raised: #110c55;
+  --navy-line: #2d2785;
+  --purple: #5b3df5;
+  --purple-dark: #4527e0;
+  --gold: #f5b841;
+  --gold-light: #ffcb63;
+  --white: #ffffff;
+  --muted: #cfcaf7;
+  --badge-ink: #4a2ee8;
+  --font-sans: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2 {
+  margin: 0 0 0.5em;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+
+/* Headings only receive focus programmatically, on screen changes. */
+h1:focus,
+h2:focus { outline: none; }
+
+p { margin: 0 0 1em; }
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- layout ---------- */
+
+.screen {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 100vh;
+  text-align: center;
+}
+
+.centered h1,
+.centered p { margin: 0; }
+
+.lead {
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 1.25rem;
+}
+
+.takeaway {
+  color: var(--gold);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
+}
+
+.credit {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.panel {
+  padding: 16px 18px;
+  border: 1px solid var(--navy-line);
+  border-radius: 14px;
+  background: var(--navy-raised);
+}
+
+.panel h2 {
+  margin-bottom: 0.4em;
+  color: var(--gold);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prose {
+  max-width: 62ch;
+  text-align: left;
+}
+
+.prose p + p { margin-top: 0.8em; }
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: var(--purple);
+  color: var(--white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) { background: var(--purple-dark); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-lg {
+  padding: 14px 36px;
+  font-size: 1.25rem;
+}
+
+.btn-ghost {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.btn-gold:hover:not(:disabled) { background: var(--gold-light); }
+.btn-gold:focus-visible { outline-color: var(--white); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

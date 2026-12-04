@@ -1,0 +1,25 @@
+.menu { text-align: center; }
+
+.menu .lead { margin: 0 auto 32px; }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px 16px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+@media (max-width: 520px) {
+  .menu-grid { grid-template-columns: repeat(2, 1fr); }
+}

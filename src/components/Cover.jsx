@@ -11,7 +11,7 @@ export default function Cover({ onStart }) {
       <button type="button" className="btn btn-lg" onClick={onStart}>
         Start
       </button>
-      <p className="credit">Fatou Janneh · Brandon Kemboi· Dynamical Systems</p>
+      <p className="credit">Fatou Janneh · Brandon Kemboi · Dynamical Systems</p>
     </main>
   );
 }

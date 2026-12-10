@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Badge from './Badge.jsx';
+import ArrowGraph from './ArrowGraph.jsx';
 import { buildMap, coverings, isValidLoop, loopPoint, primitiveLength } from '../math/sharkovsky.js';
 import { cycleChain, fraction, intervalName, loopChain } from '../format.js';
 import './TestScreen.css';
@@ -53,6 +54,16 @@ export default function TestScreen({ level, onSolved, onBack }) {
 
   const [path, setPath] = useState(initialPath);
   const [declaredNone, setDeclaredNone] = useState(false);
+  // The arrow graph is a hint: it stays hidden until the player misses once
+  // (closes a loop that doesn't work, or walks past the target length).
+  const [stuck, setStuck] = useState(false);
+  const [showGraph, setShowGraph] = useState(false);
+  const graphPanel = useRef(null);
+  useEffect(() => {
+    if (!showGraph) return;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    graphPanel.current?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+  }, [showGraph]);
 
   // After a move, send keyboard focus somewhere sensible (the clicked badge may be gone).
   const choicesHeading = useRef(null);
@@ -78,6 +89,7 @@ export default function TestScreen({ level, onSolved, onBack }) {
       focusNext.current = 'success';
       onSolved(level, v.loop);
     } else {
+      if (v || nextPath.length - 1 >= level.target) setStuck(true);
       focusNext.current = 'choices';
     }
   }
@@ -198,6 +210,29 @@ export default function TestScreen({ level, onSolved, onBack }) {
               </p>
             )}
           </div>
+
+          {stuck && (
+            <div className="hint">
+              <button
+                type="button"
+                className="btn btn-ghost"
+                aria-expanded={showGraph}
+                aria-controls="arrow-graph"
+                onClick={() => setShowGraph((s) => !s)}
+              >
+                {showGraph ? 'Hide the arrow graph' : 'Stuck? Show the arrow graph'}
+              </button>
+              <section id="arrow-graph" ref={graphPanel} className="panel graph-panel" hidden={!showGraph}>
+                <h2>Arrow graph</h2>
+                <p className="graph-key">
+                  Every clue at once: an arrow from one interval to another means you can hop that way. Your path
+                  is in <span className="key-gold">gold</span>, and the interval you&rsquo;re on is{' '}
+                  <span className="key-purple">purple</span>.
+                </p>
+                <ArrowGraph edges={edges} path={path} />
+              </section>
+            </div>
+          )}
 
           {level.impossible && !solved && (
             <div className="none-exists">

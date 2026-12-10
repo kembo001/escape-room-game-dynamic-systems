@@ -1,0 +1,44 @@
+.arrow-graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 4px auto 0;
+}
+
+.ag-line {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2.5;
+  opacity: 0.7;
+}
+
+.ag-head {
+  fill: var(--muted);
+  opacity: 0.7;
+}
+
+.ag-arrow.is-walked .ag-line {
+  stroke: var(--gold);
+  stroke-width: 4;
+  opacity: 1;
+}
+
+.ag-arrow.is-walked .ag-head {
+  fill: var(--gold);
+  opacity: 1;
+}
+
+.ag-ring { fill: var(--gold); }
+.ag-face { fill: #fff; }
+
+.ag-label {
+  fill: var(--badge-ink);
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ag-sub { font-size: 13px; }
+
+.ag-node.is-here .ag-face { fill: var(--purple); }
+.ag-node.is-here .ag-label { fill: #fff; }

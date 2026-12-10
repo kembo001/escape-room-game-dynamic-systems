@@ -1,9 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Badge from './Badge.jsx';
 import ArrowGraph from './ArrowGraph.jsx';
+import RoomTimer from './RoomTimer.jsx';
+import { ROOM_SECONDS } from '../data/levels.js';
+import { useCountdown } from '../useCountdown.js';
 import { buildMap, coverings, isValidLoop, loopPoint, primitiveLength } from '../math/sharkovsky.js';
 import { cycleChain, fraction, intervalName, loopChain } from '../format.js';
 import './TestScreen.css';
+
+// The timer turns red (and screen readers hear a warning) at this many seconds left.
+const LOW_SECONDS = 10;
 
 // What the current path means. null while it's still open; once it returns to
 // its start, a verdict on the closed loop (the path minus its final step back).
@@ -67,16 +73,28 @@ export default function TestScreen({ level, onSolved, onBack }) {
 
   // After a move, send keyboard focus somewhere sensible (the clicked badge may be gone).
   const choicesHeading = useRef(null);
-  const successHeading = useRef(null);
+  const resultHeading = useRef(null);
   const focusNext = useRef(null);
   useEffect(() => {
-    const target = focusNext.current === 'success' ? successHeading : choicesHeading;
+    const target = focusNext.current === 'result' ? resultHeading : choicesHeading;
     if (focusNext.current) target.current?.focus();
     focusNext.current = null;
   }, [path, declaredNone]);
 
   const verdict = judge(map, path, level.target);
   const solved = declaredNone || verdict?.kind === 'success';
+
+  // The room's clock starts when the player walks in and stops once they solve it.
+  // Running out locks the room until they try again, and unlocks the graph hint.
+  const timer = useCountdown(ROOM_SECONDS, !solved);
+  const timedOut = timer.timeUp && !solved;
+  const over = solved || timedOut;
+  useEffect(() => {
+    if (!timedOut) return;
+    setStuck(true);
+    resultHeading.current?.focus();
+  }, [timedOut]);
+
   const current = path.length > 0 ? path[path.length - 1] : null;
   const steps = Math.max(path.length - 1, 0);
   const overshot = !verdict && steps >= level.target;
@@ -86,7 +104,7 @@ export default function TestScreen({ level, onSolved, onBack }) {
     setPath(nextPath);
     const v = judge(map, nextPath, level.target);
     if (v?.kind === 'success') {
-      focusNext.current = 'success';
+      focusNext.current = 'result';
       onSolved(level, v.loop);
     } else {
       if (v || nextPath.length - 1 >= level.target) setStuck(true);
@@ -96,20 +114,30 @@ export default function TestScreen({ level, onSolved, onBack }) {
 
   function declareNone() {
     setDeclaredNone(true);
-    focusNext.current = 'success';
+    focusNext.current = 'result';
     onSolved(level, null);
   }
 
+  // Restart only clears the path: the clock keeps running, like a real escape room.
   function restart() {
     setPath(initialPath);
     setDeclaredNone(false);
   }
 
+  function tryAgain() {
+    restart();
+    timer.reset();
+    focusNext.current = 'choices';
+  }
+
   return (
     <main className="screen test">
-      <button type="button" className="btn btn-ghost" onClick={onBack}>
-        ← Test menu
-      </button>
+      <div className="test-topbar">
+        <button type="button" className="btn btn-ghost" onClick={onBack}>
+          ← Test menu
+        </button>
+        <RoomTimer left={timer.left} fraction={timer.fraction} low={!solved && timer.left <= LOW_SECONDS} />
+      </div>
 
       <div className="test-layout">
         <div className="test-info">
@@ -141,13 +169,34 @@ export default function TestScreen({ level, onSolved, onBack }) {
         <div className="test-play">
           {solved ? (
             <section className="panel result">
-              <h2 ref={successHeading} tabIndex={-1}>
+              <h2 ref={resultHeading} tabIndex={-1}>
                 Unlocked!
               </h2>
+              <p className="spare">
+                With {timer.left} {timer.left === 1 ? 'second' : 'seconds'} to spare.
+              </p>
               <p>{successText(map, level, declaredNone ? null : verdict.loop)}</p>
               <button type="button" className="btn btn-lg" onClick={onBack}>
                 Back to the test menu
               </button>
+            </section>
+          ) : timedOut ? (
+            <section className="panel result result--timeout">
+              <h2 ref={resultHeading} tabIndex={-1}>
+                Out of time!
+              </h2>
+              <p>
+                The lock reset itself. The arrow graph hint is now unlocked below. Have a look, then try again with
+                a fresh {ROOM_SECONDS} seconds.
+              </p>
+              <div className="result-actions">
+                <button type="button" className="btn btn-lg" onClick={tryAgain}>
+                  Try again
+                </button>
+                <button type="button" className="btn btn-ghost" onClick={onBack}>
+                  Back to the test menu
+                </button>
+              </div>
             </section>
           ) : current === null ? (
             <section className="play">
@@ -185,7 +234,7 @@ export default function TestScreen({ level, onSolved, onBack }) {
                 type="button"
                 className="btn btn-ghost"
                 onClick={() => setPath((p) => p.slice(0, -1))}
-                disabled={path.length <= initialPath.length || declaredNone}
+                disabled={path.length <= initialPath.length || declaredNone || timedOut}
               >
                 Undo
               </button>
@@ -193,7 +242,7 @@ export default function TestScreen({ level, onSolved, onBack }) {
                 type="button"
                 className="btn btn-ghost"
                 onClick={restart}
-                disabled={path.length <= initialPath.length && !declaredNone}
+                disabled={(path.length <= initialPath.length && !declaredNone) || timedOut}
               >
                 Restart
               </button>
@@ -201,8 +250,9 @@ export default function TestScreen({ level, onSolved, onBack }) {
           </div>
 
           <div aria-live="polite">
-            {!solved && verdict && <p className="feedback">{feedbackText(map, verdict, level.target)}</p>}
-            {!solved && overshot && (
+            {!over && timer.left <= LOW_SECONDS && <p className="sr-only">{LOW_SECONDS} seconds left.</p>}
+            {!over && verdict && <p className="feedback">{feedbackText(map, verdict, level.target)}</p>}
+            {!over && overshot && (
               <p className="feedback">
                 You&rsquo;ve taken {steps} {steps === 1 ? 'step' : 'steps'} without getting back to{' '}
                 {intervalName(path[0])}. A loop of length {level.target} has to return after exactly {level.target}{' '}
@@ -234,7 +284,7 @@ export default function TestScreen({ level, onSolved, onBack }) {
             </div>
           )}
 
-          {level.impossible && !solved && (
+          {level.impossible && !over && (
             <div className="none-exists">
               <p>Convinced there&rsquo;s no valid loop of length {level.target}?</p>
               <button type="button" className="btn btn-gold" onClick={declareNone}>

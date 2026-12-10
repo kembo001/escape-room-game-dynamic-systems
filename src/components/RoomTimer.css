@@ -1,0 +1,51 @@
+.room-timer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.room-timer svg {
+  display: block;
+  width: 64px;
+  height: 64px;
+}
+
+.room-timer-label {
+  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rt-track {
+  fill: var(--navy-raised);
+  stroke: var(--navy-line);
+  stroke-width: 6;
+}
+
+.rt-bar {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 6;
+  transition: stroke-dashoffset 0.2s linear, stroke 0.3s ease;
+}
+
+.rt-text {
+  fill: var(--white);
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.room-timer.is-low .rt-bar { stroke: var(--danger); }
+.room-timer.is-low .rt-text { fill: var(--danger); }
+.room-timer.is-low .room-timer-label { color: var(--danger); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .room-timer.is-low svg { animation: rt-pulse 1s ease-in-out infinite; }
+}
+
+@keyframes rt-pulse {
+  50% { transform: scale(1.08); }
+}

@@ -1,3 +1,5 @@
+import { ROOM_SECONDS } from '../data/levels.js';
+
 export default function Intro({ onContinue }) {
   return (
     <main className="screen centered">
@@ -16,6 +18,10 @@ export default function Intro({ onContinue }) {
           To unlock each test, follow the arrows to <strong>build a loop of the target length</strong> that ends
           where it started. It can&rsquo;t just be a shorter loop repeated, and it can&rsquo;t only land back on the
           original points.
+        </p>
+        <p>
+          Each room has a <strong>{ROOM_SECONDS}-second clock</strong>. If it runs out, the lock resets and you
+          can try again.
         </p>
       </div>
       <button type="button" className="btn btn-lg" onClick={onContinue}>

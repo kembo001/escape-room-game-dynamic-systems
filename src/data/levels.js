@@ -11,6 +11,9 @@
 // Each test unlocks once every test above it is done.
 // The LAST level is the Final Test: beating it opens the escape screen.
 
+// Seconds on each room's clock. Running out locks the room until the player tries again.
+export const ROOM_SECONDS = 60;
+
 export const levels = [
   {
     id: 'test-1',

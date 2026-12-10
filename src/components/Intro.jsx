@@ -1,6 +1,7 @@
 import { ROOM_SECONDS } from '../data/levels.js';
 
-export default function Intro({ onContinue }) {
+// clockStarted: false on a new player's first visit, when the button starts their total-time clock.
+export default function Intro({ clockStarted, onContinue }) {
   return (
     <main className="screen centered">
       <h1 tabIndex={-1}>How to escape</h1>
@@ -25,7 +26,7 @@ export default function Intro({ onContinue }) {
         </p>
       </div>
       <button type="button" className="btn btn-lg" onClick={onContinue}>
-        To the tests
+        {clockStarted ? 'Back to the tests' : 'Start the clock'}
       </button>
     </main>
   );

@@ -1,6 +1,6 @@
 .menu { text-align: center; }
 
-.menu .lead { margin: 0 auto 32px; }
+.menu .lead { margin: 0 auto 8px; }
 
 .menu-grid {
   display: grid;

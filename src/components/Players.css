@@ -1,0 +1,141 @@
+/* ---------- name screen ---------- */
+
+.name-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 420px);
+}
+
+.name-form label {
+  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.name-form input {
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 16px;
+  border: 2px solid var(--navy-line);
+  border-radius: 12px;
+  background: var(--navy-raised);
+  color: var(--white);
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.name-form input:focus-visible {
+  border-color: var(--gold);
+  outline: none;
+}
+
+/* ---------- leaderboard ---------- */
+
+.leaderboard {
+  width: min(100%, 420px);
+  text-align: left;
+}
+
+.lb-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lb-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px 4px 4px;
+  border-radius: 10px;
+}
+
+.lb-list li.is-you { background: rgba(245, 184, 65, 0.14); }
+
+.lb-place {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+.lb-ring { fill: var(--gold); }
+.lb-face { fill: #fff; }
+
+.lb-num {
+  fill: var(--badge-ink);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.lb-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.lb-you {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.lb-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.lb-empty {
+  margin: 0;
+  color: var(--muted);
+}
+
+.lb-clear {
+  display: block;
+  min-height: 44px;
+  margin: 8px auto -8px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- who's playing (menu) and finish time ---------- */
+
+.player {
+  margin: 0 auto 24px;
+  color: var(--muted);
+}
+
+.player strong { color: var(--white); }
+
+.run-clock {
+  color: var(--gold);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.finish-time {
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+}
+
+.finish-time strong { color: var(--gold); }
+
+.screen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}

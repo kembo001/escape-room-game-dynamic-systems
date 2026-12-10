@@ -1,7 +1,7 @@
 import './Badge.css';
 
 // A wavy circle: radius r + amp·cos(lobes·θ), sampled into a closed path.
-function scallopPath(cx, cy, r, amp, lobes, steps = 240) {
+export function scallopPath(cx, cy, r, amp, lobes, steps = 240) {
   let d = '';
   for (let i = 0; i < steps; i++) {
     const t = (i / steps) * Math.PI * 2;
